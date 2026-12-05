@@ -23,12 +23,12 @@ const INITIAL_SECTIONS: GallerySection[] = [
     title: "Facials & Clinical Skincare",
     subtitle: "Advanced botanical and medical facials tailored for luminous, radiant skin.",
     images: [
-      { id: 101, src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1100&q=80", alt: "HydraFacial Glow Therapy" },
-      { id: 102, src: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800&q=80", alt: "Laser Skin Resurfacing" },
-      { id: 103, src: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1200&q=80", alt: "Anti-Aging Collagen Facial" },
-      { id: 104, src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80", alt: "Botanical Skin Rejuvenation" },
-      { id: 105, src: "https://images.unsplash.com/photo-1512290900673-7002fa102462?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000&q=80", alt: "Deep Cleansing Facial" },
-      { id: 106, src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800&q=80", alt: "Luminous LED Light Therapy" },
+      { id: 101, src: "../assets/image/322EADC3-F3CC-4D8A-BA34-A6783B3354CA_1_102_o.jpeg", alt: "HydraFacial Glow Therapy" },
+      { id: 102, src: "../assets/image/FF79EBB1-7B1B-4576-96C7-D670DE3537B3_1_102_o.jpeg", alt: "Laser Skin Resurfacing" },
+      { id: 103, src: "../assets/image/9A45730E-9C39-472C-B5E1-2384D7C83DC0_1_102_o.jpeg", alt: "Anti-Aging Collagen Facial" },
+      { id: 104, src: "../assets/image/BDFCAD20-5FEA-41EC-8A39-DE7D36C4E0AD_1_102_o.jpeg", alt: "Botanical Skin Rejuvenation" },
+      { id: 105, src: "../assets/image/74603AE7-2742-4276-B374-B7831CBB8C5E_1_102_o.jpeg", alt: "Deep Cleansing Facial" },
+      { id: 106, src: "../assets/image/49311369-0A86-4498-8329-C2CA988C074D_1_102_o.jpeg", alt: "Luminous LED Light Therapy" },
     ]
   },
   {
@@ -36,12 +36,12 @@ const INITIAL_SECTIONS: GallerySection[] = [
     title: "Massage & Body Rituals",
     subtitle: "Tranquil bodywork and therapeutic massages designed to restore inner peace.",
     images: [
-      { id: 201, src: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1200&q=80", alt: "Hot Stone Aromatherapy Massage" },
-      { id: 202, src: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80", alt: "Deep Tissue Muscle Relief" },
-      { id: 203, src: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000&q=80", alt: "Holistic Wellness Ritual" },
-      { id: 204, src: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800&q=80", alt: "Swedish Relaxation Bodywork" },
-      { id: 205, src: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1150&q=80", alt: "Exotic Body Scrub & Polish" },
-      { id: 206, src: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=950&q=80", alt: "Balinese Organic Ritual" },
+      { id: 201, src: "../assets/image/", alt: "Hot Stone Aromatherapy Massage" },
+      { id: 202, src: "../assets/image/", alt: "Deep Tissue Muscle Relief" },
+      { id: 203, src: "../assets/image/579E569E-9FD3-4E74-B3BB-43EC1F28F34C.jpeg", alt: "Holistic Wellness Ritual" },
+      { id: 204, src: "../assets/image/E316BE78-DDC7-44DA-8F16-431DCDD8AAB4_1_102_o.jpeg", alt: "Swedish Relaxation Bodywork" },
+      { id: 205, src: "../assets/image/E93D5B9F-BF95-488D-A25F-CAF5048719FF_1_102_o.jpeg", alt: "Exotic Body Scrub & Polish" },
+      { id: 206, src: "../assets/image/278CA908-D51D-4CFB-B89A-54D5196FF1C5_1_102_o.jpeg", alt: "Balinese Organic Ritual" },
     ]
   },
   {
@@ -50,8 +50,8 @@ const INITIAL_SECTIONS: GallerySection[] = [
     subtitle: "State-of-the-art non-invasive sculpting and subtle aesthetic enhancements.",
     images: [
       { id: 301, src: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1050&q=80", alt: "Dermal Fillers & Injectables" },
-      { id: 302, src: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1200&q=80", alt: "CoolSculpting Body Contouring" },
-      { id: 303, src: "https://images.unsplash.com/photo-1512290900673-7002fa102462?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800&q=80", alt: "Targeted RF Skin Tightening" },
+      { id: 302, src: "../assets/image/DD5ABCCA-3139-4A5E-958C-F3B9097F89CC.jpeg", alt: "CoolSculpting Body Contouring" },
+      { id: 303, src: "../assets/image/C9F101A7-963A-4D2D-A28E-263A72371AC0.jpeg", alt: "Targeted RF Skin Tightening" },
       { id: 304, src: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000&q=80", alt: "Laser Sculpting Therapy" },
       { id: 305, src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=650&q=80", alt: "Mesotherapy Treatment" },
       { id: 306, src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1100&q=80", alt: "Precision Facial Contouring" },

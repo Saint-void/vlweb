@@ -7,13 +7,13 @@ import { Pipette, Sparkles, Droplets, Leaf, Star, ChevronLeft, ChevronRight, Quo
 
 const SERVICE_IMAGES = [
   { id: 1, image: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Guided Relaxation" },
-  { id: 2, image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Hot Stone Massage" },
+  { id: 2, image: "../assets/image/23E1D631-A7CB-4904-B216-56495E9637B8_1_102_o.jpeg", title: "Sauna Bath" },
   { id: 3, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Aromatherapy" },
   { id: 4, image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Thermal Baths" },
-  { id: 5, image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Facial Treatments" },
+  { id: 5, image: "../assets/image/0A8DA83E-6F84-4971-90F0-15768543DC0E_1_102_o.jpeg", title: "Facial Treatments" },
   { id: 6, image: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Holistic Healing" },
   { id: 7, image: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Mindfulness Meditation" },
-  { id: 8, image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Couples Spa" },
+  { id: 8, image: "../assets/image/FD44B65A-CB55-4C06-AE7B-D1F9C86B88FC_1_102_o.jpeg", title: "Couples Spa" },
 ];
 
 const TESTIMONIALS = [
@@ -66,7 +66,7 @@ const SCIENCE_BEAUTY_DATA = [
     eyebrow: 'SMOOTH. SCULPT. REJUVENATE.',
     mainHeading: 'A place where science & beauty meet',
     description: 'We embrace the amazing advances in modern aesthetics. Collaborating with progressive medical, beauty and wellness professionals, we integrate the very latest in science-based technologies, techniques and products.',
-    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '../assets/image/0A8DA83E-6F84-4971-90F0-15768543DC0E_1_102_o.jpeg',
     tags: ['Morpheus8 RF Needling', 'Subcision Therapy', 'PRP Growth Factors', 'Custom Chemical Peels'],
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -80,7 +80,7 @@ const SCIENCE_BEAUTY_DATA = [
     eyebrow: 'SMOOTH. LIFT. RESTORE.',
     mainHeading: 'Precision age-defying skin therapy',
     description: 'Target subtle expression lines and restore structural firmness with micro-targeted neurotoxins, biostimulatory dermal fillers, and collagen-synthesizing light therapy.',
-    image: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '../assets/image/0E17C296-17C5-4261-9E84-65A65687C03A_1_102_o.jpeg',
     tags: ['Botox & Dysport Infusion', 'Hyaluronic Hydration', 'LED Phototherapy', 'Peptide Resurfacing'],
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -94,7 +94,7 @@ const SCIENCE_BEAUTY_DATA = [
     eyebrow: 'BRIGHTEN. EVEN. ILLUMINATE.',
     mainHeading: 'Radiant tone & luminosity restoration',
     description: 'Dissolve stubborn sun damage and melasma discoloration with customized brightening serums, clinical peels, and high-precision laser toning designed for flawless skin tone.',
-    image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '../assets/image/7C9A325E-1D72-4B3C-A94E-27CAF048BA5B_1_102_o.jpeg',
     tags: ['IPL Photofacials', 'Melanin Regulation', 'Vitamin C Therapy', 'Cosmelan Peels'],
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -108,7 +108,7 @@ const SCIENCE_BEAUTY_DATA = [
     eyebrow: 'DEFINE. CONTOUR. TONIFY.',
     mainHeading: 'Sculpting beauty through advanced tech',
     description: 'Transform and contour target areas with non-surgical radiofrequency, cryotherapy, and electromagnetic muscle stimulation engineered for immediate tone and lasting definition.',
-    image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '../assets/image/FD44B65A-CB55-4C06-AE7B-D1F9C86B88FC_1_102_o.jpeg',
     tags: ['Cryotherapy', 'RF Slimming', 'Emsculpt Neo', 'Lymphatic Massage'],
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -840,7 +840,7 @@ export default function Home() {
                 {/* Decorative Offset Image Accent */}
                 <div className="hidden sm:block absolute -top-8 -right-8 w-36 h-36 rounded-2xl overflow-hidden border-2 border-[#d8617c]/40 shadow-xl z-20 bg-white">
                   <img
-                    src="../assets/image/reception logo.jpeg"
+                    src="../assets/image/vllogo-removebg-preview.png"
                     alt="Clinical Skincare"
                     className="w-full h-full object-cover"
                     loading="lazy"

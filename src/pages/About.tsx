@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import { MapPin, Phone, Mail, Clock, Calendar, ArrowRight } from 'lucide-react';
 
 const BRANDS = [
-  'BIODERMA', 'DERMACEUTIC', 'MESOESTETIC', 'SKINCEUTICALS', 'STURM', 'ZO SKIN HEALTH'
+  'HMO'
 ];
 
 export default function About() {
@@ -121,7 +121,7 @@ export default function About() {
           <div className="lg:col-span-6 order-2 lg:order-1">
             <div className="relative h-[400px] sm:h-[480px] md:h-[560px] w-full rounded-2xl overflow-hidden shadow-lg border border-[#f0d5dd] bg-white">
               <img 
-                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                src="../assets/image/massage_chair.jpeg" 
                 alt="Our Vision" 
                 className="w-full h-full object-cover"
               />
@@ -314,7 +314,7 @@ export default function About() {
               {/* Image 1: Towels/Robe */}
               <div className="absolute left-0 bottom-12 w-1/2 h-2/3 z-20 shadow-xl rounded-xl overflow-hidden border border-[#f0d5dd]">
                 <img 
-                  src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                  src="../assets/image/F772AD0E-8F72-47AA-9AE1-9DCB1B3A7D69_1_102_o.jpeg" 
                   alt="Spa amenities" 
                   className="w-full h-full object-cover"
                 />
@@ -323,7 +323,7 @@ export default function About() {
               {/* Image 2: Dark silhouette */}
               <div className="absolute right-0 bottom-0 w-3/5 h-4/5 z-10 shadow-xl rounded-xl overflow-hidden border border-[#f0d5dd]">
                 <img 
-                  src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                  src="../assets/image/8DD73C6B-B854-4CFA-8BD8-9285A34BD822_1_102_o.jpeg" 
                   alt="Silhouette" 
                   className="w-full h-full object-cover"
                 />
