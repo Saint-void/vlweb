@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import { SERVICE_CATEGORIES } from '../data/services';
 import { 
   MapPin, 
   Phone, 
@@ -18,6 +19,8 @@ import {
   Headphones,
   Compass
 } from 'lucide-react';
+
+const contactHeroImage = new URL('../../assets/image/nice_background_pic.jpeg', import.meta.url).href;
 
 function FacebookIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -91,7 +94,7 @@ export default function Contact() {
     name: '',
     phone: '',
     email: '',
-    service: 'Anti-Ageing & Clinical Facials',
+    service: 'Facials',
     date: '',
     time: 'Morning (10:00 AM - 1:00 PM)',
     notes: '',
@@ -125,38 +128,54 @@ export default function Contact() {
       <Navigation />
 
       {/* ================= HERO BREADCRUMB BANNER ================= */}
-      <section className="relative pt-36 pb-16 md:pt-44 md:pb-24 px-4 sm:px-8 lg:px-10 overflow-hidden border-b border-[#f0d5dd] bg-[#fcf4f6]">
-        {/* Soft Ambient Pink Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#d8617c]/8 rounded-full blur-[160px] pointer-events-none"></div>
+      <section className="relative isolate flex min-h-[620px] items-center overflow-hidden border-b border-[#f0d5dd] bg-[#2e1c22] px-4 pb-20 pt-36 sm:px-8 md:min-h-[680px] md:pb-24 md:pt-44 lg:px-10">
+        <img
+          src={contactHeroImage}
+          alt=""
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_55%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#21151a]/90 via-[#21151a]/65 to-[#21151a]/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#21151a]/45 via-transparent to-[#21151a]/10" />
 
-        <div className="max-w-[1800px] mx-auto text-center relative z-10">
-          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#d8617c] font-semibold block mb-3">
-            Home • Contact & Concierge
-          </span>
+        <div className="relative z-10 mx-auto w-full max-w-[1800px]">
+          <div className="max-w-3xl">
+            <span className="mb-5 inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/85 md:text-[11px]">
+              <span className="h-px w-9 bg-[#e8b6c1]" />
+              Home <span className="text-white/50">/</span> Contact & Concierge
+            </span>
 
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-serif text-[#2e1c22] font-normal tracking-wide mb-6 leading-tight"
-          >
-            Contact & Appointments
-          </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mb-6 font-serif text-5xl font-normal leading-[1.08] tracking-wide text-white sm:text-6xl md:text-7xl lg:text-8xl"
+            >
+              Contact &<br className="hidden sm:block" /> Appointments
+            </motion.h1>
 
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[#5c4a50] font-light text-base md:text-lg max-w-3xl mx-auto leading-relaxed"
-          >
-            Reserve your bespoke aesthetic treatment, connect with our Ikoyi clinic concierge, or reach out across our official social channels.
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="max-w-2xl text-base font-light leading-relaxed text-white/85 md:text-lg"
+            >
+              Reserve your bespoke aesthetic treatment, connect with our clinic concierge, or reach out across our official social channels.
+            </motion.p>
+
+            <a
+              href="#appointment"
+              className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/60 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#2e1c22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              Plan your visit
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </section>
 
 
       {/* ================= MAIN INTERACTIVE CONTACT & BOOKING HUB ================= */}
-      <section className="py-16 md:py-24 px-4 sm:px-8 lg:px-10 relative overflow-hidden border-b border-[#f0d5dd] bg-[#faf6f7]">
+      <section id="appointment" className="scroll-mt-24 py-16 md:py-24 px-4 sm:px-8 lg:px-10 relative overflow-hidden border-b border-[#f0d5dd] bg-[#faf6f7]">
         
         {/* Subtle Ambient Backdrops */}
         <div className="absolute top-1/3 -left-20 w-[500px] h-[500px] bg-[#d8617c]/6 rounded-full blur-[150px] pointer-events-none"></div>
@@ -415,14 +434,13 @@ export default function Contact() {
                       onChange={(e) => setBookingForm({ ...bookingForm, service: e.target.value })}
                       className="w-full bg-[#faf6f7] border border-[#f0d5dd] focus:border-[#d8617c] text-[#2e1c22] text-sm rounded-xl px-3.5 py-3.5 outline-none transition-all cursor-pointer"
                     >
-                      <option value="Anti-Ageing & Clinical Facials">Anti-Ageing & Clinical Facials</option>
-                      <option value="Skin Tightening & RF Therapy">Skin Tightening & RF Therapy</option>
-                      <option value="Body Contouring & CoolSculpting">Body Contouring & CoolSculpting</option>
-                      <option value="Laser Skin Resurfacing & Peels">Laser Skin Resurfacing & Peels</option>
-                      <option value="Dermal Fillers & Injectables">Dermal Fillers & Injectables</option>
-                      <option value="Massage & Body Wellness Rituals">Massage & Body Wellness Rituals</option>
-                      <option value="Hydrotherapy & Infrared Sauna">Hydrotherapy & Infrared Sauna</option>
-                      <option value="Comprehensive Aesthetic Consultation">Comprehensive Aesthetic Consultation</option>
+                      {SERVICE_CATEGORIES.map((category) => (
+                        <optgroup key={category.id} label={category.name}>
+                          {category.services.map((service) => (
+                            <option key={service} value={service}>{service}</option>
+                          ))}
+                        </optgroup>
+                      ))}
                     </select>
                   </div>
 

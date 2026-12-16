@@ -34,10 +34,10 @@ export default function Navigation() {
 
   return (
     <>
-      <nav className="absolute top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-8 lg:px-12 py-6">
+      <nav className="absolute top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-8 lg:px-12 py-3 sm:py-6">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2 sm:gap-3 group relative z-10">
-                    <img className="w-20 h-20 " src="../assets/image/vllogo-removebg-preview.png" alt="vlmedspa logo" />
+          <img className="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20" src="../assets/image/vllogo-removebg-preview.png" alt="" aria-hidden="true" />
           <div className="flex flex-col">
             <span className="text-base sm:text-lg md:text-xl font-serif tracking-[0.18em] md:tracking-[0.2em] text-[#2e1c22] font-medium leading-none">VL<span className="text-base sm:text-lg md:text-xl tracking-[0.25em] md:tracking-[0.3em] text-[#d8617c] font-semibold uppercase mt-0.5">MEDSPA</span></span>
             
@@ -61,6 +61,8 @@ export default function Navigation() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle Navigation Menu"
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
           className="flex md:hidden items-center justify-center w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-[#f0d5dd] text-[#2e1c22] hover:text-[#d8617c] hover:border-[#d8617c]/50 transition-all active:scale-95 shadow-md relative z-10"
         >
           {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -75,6 +77,7 @@ export default function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            id="mobile-navigation"
             className="fixed inset-0 z-50 bg-[#ffffff]/98 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-8 md:hidden overflow-y-auto"
           >
             {/* Header in Overlay */}

@@ -52,7 +52,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs md:text-sm text-[#6b585e] leading-relaxed font-light mt-5">
-              VL medspa & Wellness Clinic is a leading Nigerian spa brand based in Abule-Egba, Lagos—offering award-winning aesthetic and wellness experiences since 2013.
+              Founded in 2021, VL Medspa & Wellness Clinic offers aesthetic and wellness experiences in Lagos. We moved to our current location in 2025.
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export default function Footer() {
       <section className="bg-[#faeef2] border-t border-[#f0d5dd] py-5 px-4 sm:px-8 lg:px-10 relative">
         <div className="max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] md:text-xs text-[#856b73] font-light">
           
-          <p>© 2025 VL MedSpa & Wellness Clinic. All Rights Reserved. Powered by Void Enterprises</p>
+          <p>© {new Date().getFullYear()} VL MedSpa & Wellness Clinic. All Rights Reserved. Powered by Void Enterprises</p>
 
           <div className="flex items-center gap-6 pr-12 sm:pr-0">
             <a href="#privacy" className="hover:text-[#d8617c] transition-colors">Privacy Policy</a>

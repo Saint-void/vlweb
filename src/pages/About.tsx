@@ -5,6 +5,11 @@ import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { MapPin, Phone, Mail, Clock, Calendar, ArrowRight } from 'lucide-react';
 
+const ABOUT_IMAGES = {
+  spaAmenities: new URL('../../assets/image/sauna_bath.jpeg', import.meta.url).href,
+  clinicInterior: new URL('../../assets/image/spa_coridor.jpeg', import.meta.url).href,
+};
+
 const BRANDS = [
   'HMO'
 ];
@@ -62,7 +67,7 @@ export default function About() {
             </h2>
 
             <p className="text-[#5c4a50] font-light leading-relaxed text-sm md:text-base">
-              VL Medspa & Wellness Clinic is a leading Nigerian spa brand based in Abule-Egba, Lagos—offering award-winning aesthetic and wellness experiences since 2016. Founded by Mrs Lindiwe Sogolo, we specialize in science-based, non-invasive treatments that smooth, sculpt, and rejuvenate.
+              Founded by Mrs Lindiwe Sogolo in 2021, VL Medspa & Wellness Clinic offers aesthetic and wellness experiences in Lagos. After moving to a new location in 2025, we continue to specialize in science-based, non-invasive treatments that smooth, sculpt, and rejuvenate.
             </p>
 
             <p className="text-[#5c4a50]/80 font-light leading-relaxed text-sm md:text-base">
@@ -187,8 +192,8 @@ export default function About() {
             {/* Metrics Counter */}
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#f0d5dd] text-center sm:text-left">
               <div>
-                <span className="text-3xl md:text-5xl font-serif text-[#d8617c] font-medium block">6+</span>
-                <span className="text-xs text-[#5c4a50] font-medium uppercase tracking-wider mt-1 block">Years Experience</span>
+                <span className="text-3xl md:text-5xl font-serif text-[#d8617c] font-medium block">2021</span>
+                <span className="text-xs text-[#5c4a50] font-medium uppercase tracking-wider mt-1 block">Founded</span>
               </div>
 
               <div>
@@ -197,8 +202,8 @@ export default function About() {
               </div>
 
               <div>
-                <span className="text-3xl md:text-5xl font-serif text-[#d8617c] font-medium block">1</span>
-                <span className="text-xs text-[#5c4a50] font-medium uppercase tracking-wider mt-1 block">Abule-Egba  Location</span>
+                <span className="text-3xl md:text-5xl font-serif text-[#d8617c] font-medium block">2025</span>
+                <span className="text-xs text-[#5c4a50] font-medium uppercase tracking-wider mt-1 block">New location</span>
               </div>
             </div>
 
@@ -295,7 +300,7 @@ export default function About() {
               Our <span className="italic font-light text-[#d8617c]">journey</span> to<br/>Pampering...
             </h2>
             <p className="text-[#5c4a50] font-light text-sm md:text-base leading-loose max-w-lg">
-              Founded with a vision of promoting peace and aesthetic excellence, VL Medspa believes in nurturing well-being with compassion and care. Established in Abule-Egba, Lagos, our clinic has evolved into a premier sanctuary for aesthetic transformation and holistic health—offering world-class care in an environment of serene luxury.
+              Founded in 2021, VL Medspa is built around thoughtful aesthetic care and wellness. In 2025, we moved to a new location in Lagos, creating a welcoming space for our community to relax, recharge, and feel their best.
             </p>
           </motion.div>
 
@@ -314,8 +319,8 @@ export default function About() {
               {/* Image 1: Towels/Robe */}
               <div className="absolute left-0 bottom-12 w-1/2 h-2/3 z-20 shadow-xl rounded-xl overflow-hidden border border-[#f0d5dd]">
                 <img 
-                  src="../assets/image/F772AD0E-8F72-47AA-9AE1-9DCB1B3A7D69_1_102_o.jpeg" 
-                  alt="Spa amenities" 
+                  src={ABOUT_IMAGES.spaAmenities}
+                  alt="Infrared sauna at VL Medspa"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -323,8 +328,8 @@ export default function About() {
               {/* Image 2: Dark silhouette */}
               <div className="absolute right-0 bottom-0 w-3/5 h-4/5 z-10 shadow-xl rounded-xl overflow-hidden border border-[#f0d5dd]">
                 <img 
-                  src="../assets/image/8DD73C6B-B854-4CFA-8BD8-9285A34BD822_1_102_o.jpeg" 
-                  alt="Silhouette" 
+                  src={ABOUT_IMAGES.clinicInterior}
+                  alt="VL Medspa treatment room"
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -3,18 +3,18 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
-import { Pipette, Sparkles, Droplets, Leaf, Star, ChevronLeft, ChevronRight, Quote, CheckCircle2, MessageCircle, Send, ArrowUpRight } from 'lucide-react';
+import { Pipette, Sparkles, Droplets, Leaf, Star, Heart, ChevronLeft, ChevronRight, Quote, CheckCircle2, MessageCircle, Send, ArrowUpRight } from 'lucide-react';
+import { SERVICE_CATEGORIES } from '../data/services';
+import { FEATURED_SERVICES, HOME_IMAGE_URLS, SERVICE_CATEGORY_IMAGES } from '../data/serviceContent';
 
-const SERVICE_IMAGES = [
-  { id: 1, image: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Guided Relaxation" },
-  { id: 2, image: "../assets/image/23E1D631-A7CB-4904-B216-56495E9637B8_1_102_o.jpeg", title: "Sauna Bath" },
-  { id: 3, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Aromatherapy" },
-  { id: 4, image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Thermal Baths" },
-  { id: 5, image: "../assets/image/0A8DA83E-6F84-4971-90F0-15768543DC0E_1_102_o.jpeg", title: "Facial Treatments" },
-  { id: 6, image: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Holistic Healing" },
-  { id: 7, image: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: "Mindfulness Meditation" },
-  { id: 8, image: "../assets/image/FD44B65A-CB55-4C06-AE7B-D1F9C86B88FC_1_102_o.jpeg", title: "Couples Spa" },
-];
+const SERVICE_CATEGORY_ICONS = {
+  skin: Sparkles,
+  beauty: Star,
+  body: Droplets,
+  wellness: Leaf,
+  intimate: Heart,
+  training: Pipette,
+};
 
 const TESTIMONIALS = [
   {
@@ -61,13 +61,12 @@ const TESTIMONIALS = [
 
 const SCIENCE_BEAUTY_DATA = [
   {
-    id: 'acne-scar',
-    label: 'Acne Scar Removal',
-    eyebrow: 'SMOOTH. SCULPT. REJUVENATE.',
-    mainHeading: 'A place where science & beauty meet',
-    description: 'We embrace the amazing advances in modern aesthetics. Collaborating with progressive medical, beauty and wellness professionals, we integrate the very latest in science-based technologies, techniques and products.',
-    image: '../assets/image/0A8DA83E-6F84-4971-90F0-15768543DC0E_1_102_o.jpeg',
-    tags: ['Morpheus8 RF Needling', 'Subcision Therapy', 'PRP Growth Factors', 'Custom Chemical Peels'],
+    id: 'skin',
+    label: 'Facial & Skin Treatments',
+    eyebrow: 'FACIALS & SKINCARE',
+    mainHeading: 'Explore facial and skin services',
+    description: 'Our menu includes facials, body exfoliation, back facials, skin tightening, and other facial and skin treatments. Contact our team for details about each service.',
+    image: SERVICE_CATEGORY_IMAGES.skin[0].src,
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -75,13 +74,12 @@ const SCIENCE_BEAUTY_DATA = [
     )
   },
   {
-    id: 'wrinkles',
-    label: 'Wrinkles and Fine Lines',
-    eyebrow: 'SMOOTH. LIFT. RESTORE.',
-    mainHeading: 'Precision age-defying skin therapy',
-    description: 'Target subtle expression lines and restore structural firmness with micro-targeted neurotoxins, biostimulatory dermal fillers, and collagen-synthesizing light therapy.',
-    image: '../assets/image/0E17C296-17C5-4261-9E84-65A65687C03A_1_102_o.jpeg',
-    tags: ['Botox & Dysport Infusion', 'Hyaluronic Hydration', 'LED Phototherapy', 'Peptide Resurfacing'],
+    id: 'beauty',
+    label: 'Hair, Nails & Beauty',
+    eyebrow: 'BEAUTY SERVICES',
+    mainHeading: 'Choose a service that suits you',
+    description: 'Our beauty menu includes waxing, laser hair removal, tattoo removal, manicure, pedicure, and teeth whitening.',
+    image: SERVICE_CATEGORY_IMAGES.beauty[0].src,
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
@@ -89,13 +87,12 @@ const SCIENCE_BEAUTY_DATA = [
     )
   },
   {
-    id: 'hyperpigmentation',
-    label: 'Hyper Pigmentation',
-    eyebrow: 'BRIGHTEN. EVEN. ILLUMINATE.',
-    mainHeading: 'Radiant tone & luminosity restoration',
-    description: 'Dissolve stubborn sun damage and melasma discoloration with customized brightening serums, clinical peels, and high-precision laser toning designed for flawless skin tone.',
-    image: '../assets/image/7C9A325E-1D72-4B3C-A94E-27CAF048BA5B_1_102_o.jpeg',
-    tags: ['IPL Photofacials', 'Melanin Regulation', 'Vitamin C Therapy', 'Cosmelan Peels'],
+    id: 'body',
+    label: 'Body Sculpting & Enhancement',
+    eyebrow: 'BODY SERVICES',
+    mainHeading: 'Explore body treatments',
+    description: 'Our listed body services include body cavitation, fat freezing, fat dissolving injection, and other body sculpting and enhancement treatments.',
+    image: SERVICE_CATEGORY_IMAGES.body[0].src,
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
@@ -103,13 +100,12 @@ const SCIENCE_BEAUTY_DATA = [
     )
   },
   {
-    id: 'body-sculpting',
-    label: 'Body Sculpting',
-    eyebrow: 'DEFINE. CONTOUR. TONIFY.',
-    mainHeading: 'Sculpting beauty through advanced tech',
-    description: 'Transform and contour target areas with non-surgical radiofrequency, cryotherapy, and electromagnetic muscle stimulation engineered for immediate tone and lasting definition.',
-    image: '../assets/image/FD44B65A-CB55-4C06-AE7B-D1F9C86B88FC_1_102_o.jpeg',
-    tags: ['Cryotherapy', 'RF Slimming', 'Emsculpt Neo', 'Lymphatic Massage'],
+    id: 'wellness',
+    label: 'Spa & Wellness',
+    eyebrow: 'WELLNESS SERVICES',
+    mainHeading: 'Make time for wellness',
+    description: 'Explore massage, sauna bath, infusions, and other wellness services listed in our menu.',
+    image: SERVICE_CATEGORY_IMAGES.wellness[0].src,
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -119,7 +115,7 @@ const SCIENCE_BEAUTY_DATA = [
 ];
 
 export default function Home() {
-  const [items, setItems] = useState(SERVICE_IMAGES);
+  const [items, setItems] = useState(FEATURED_SERVICES);
   const [activeScienceIdx, setActiveScienceIdx] = useState(0);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [isServicesPaused, setIsServicesPaused] = useState(false);
@@ -196,32 +192,32 @@ export default function Home() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative min-h-[50vh] sm:min-h-[65vh] md:min-h-[85vh] lg:min-h-[90vh] flex items-center justify-end px-4 sm:px-8 lg:px-12 py-12 md:py-0">
+      <section className="relative min-h-[72svh] md:min-h-[85vh] lg:min-h-[90vh] flex items-center justify-center md:justify-end px-4 sm:px-8 lg:px-12 py-28 sm:py-32 md:py-0">
         <div className="absolute inset-0 z-0">
           <img 
-            src="../assets/image/recep.jpg" 
-            alt="Person relaxing in water" 
+            src="../assets/image/recep.jpg"
+            alt="VL Medspa reception and client lounge"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/25 to-black/70"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/20 md:bg-gradient-to-l md:from-black/70 md:via-black/25 md:to-black/10"></div>
         </div>
 
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative z-10 max-w-xl text-right pt-16 sm:pt-20 pb-4 md:pb-0"
+          className="relative z-10 max-w-xl text-center md:text-right md:pt-16"
         >
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-3 sm:mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif text-white mb-4 sm:mb-6 leading-tight">
             Pampering<br/>
-            <span className="italic font-light text-[#fcdfe6]">Head-quaters.</span>
+            <span className="italic font-light text-[#fcdfe6]">Headquarters.</span>
           </h1>
-          <p className="text-white/90 text-xs sm:text-base md:text-xl font-light mb-6 md:mb-10 leading-relaxed max-w-md ml-auto">
+          <p className="text-white/90 text-sm sm:text-base md:text-xl font-light mb-7 md:mb-10 leading-relaxed max-w-md mx-auto md:ml-auto">
             Welcome to VLmedspa, where your journey to tranquility begins. Reconnect with peace, and embrace self-care.
           </p>
           <Link 
             to="/contact"
-            className="inline-block bg-[#d8617c] hover:bg-[#c44f6a] text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm tracking-[0.2em] font-semibold uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(216,97,124,0.4)] hover:shadow-[0_6px_25px_rgba(216,97,124,0.55)]"
+            className="inline-flex w-full max-w-xs sm:w-auto items-center justify-center bg-[#d8617c] hover:bg-[#c44f6a] text-white px-6 sm:px-8 py-3.5 sm:py-3.5 rounded-full text-xs sm:text-sm tracking-[0.2em] font-semibold uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(216,97,124,0.4)] hover:shadow-[0_6px_25px_rgba(216,97,124,0.55)]"
           >
             Book Your Appointment
           </Link>
@@ -253,7 +249,7 @@ export default function Home() {
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#2e1c22] mb-4">Featured Services</h2>
           <p className="text-[#5c4a50] font-light text-sm md:text-base leading-relaxed">
-            Discover bespoke clinical services designed to nurture your complexion and body, from guided relaxation to advanced medical aesthetics.
+            Explore a selection of treatments from our facial, beauty, body, and wellness service menu.
           </p>
         </motion.div>
 
@@ -383,6 +379,13 @@ export default function Home() {
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#2e1c22] tracking-wide">
                   {items[3].title}
                 </h3>
+                <Link
+                  to={`/services/${items[3].categoryId}`}
+                  className="mt-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#d8617c] transition-colors hover:text-[#b8435f]"
+                >
+                  Look into this service
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -403,100 +406,58 @@ export default function Home() {
         <div className="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-16 md:mb-24">
             <h4 className="text-xs tracking-[0.2em] uppercase text-[#d8617c] font-semibold mb-4">Comprehensive Care</h4>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-[#2e1c22] mb-6">Our Expertise</h2>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-[#2e1c22] mb-6">Our Services</h2>
             <p className="text-[#5c4a50] font-light text-sm md:text-base leading-relaxed">
-              Tailored treatments to enhance your natural beauty, restore your inner balance, and nurture your holistic well-being.
+              Browse the services we offer and use the button on a category to learn more.
             </p>
           </div>
 
-          <div className="flex md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-6 md:pb-0 -mx-4 px-4 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 no-scrollbar scroll-smooth">
-            
-            {/* Injectables */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6 }}
-              className="w-[75vw] sm:w-[320px] md:w-auto flex-shrink-0 snap-start relative p-7 sm:p-8 md:p-9 bg-transparent border border-[#f0d5dd] rounded-2xl flex flex-col items-center text-center overflow-hidden"
-            >
-              <div className="text-[#d8617c] mb-6 sm:mb-8">
-                <Pipette className="w-9 h-9 sm:w-10 sm:h-10" strokeWidth={1.2} />
-              </div>
-              <h3 className="text-lg sm:text-xl font-serif mb-3 sm:mb-4 text-[#2e1c22]">Injectables</h3>
-              <p className="text-[#5c4a50] font-light text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 flex-grow">
-                Smooth, lift, and rejuvenate with our expert injectable treatments: Botox, dermal fillers, PDO threads, and PRP.
-              </p>
-              <Link to="/contact" className="text-xs tracking-[0.2em] uppercase text-[#d8617c] hover:text-[#b8435f] transition-colors duration-300 flex items-center gap-2 font-semibold">
-                Discover <span>→</span>
-              </Link>
-            </motion.div>
-
-            {/* Skin Treatments */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="w-[75vw] sm:w-[320px] md:w-auto flex-shrink-0 snap-start relative p-7 sm:p-8 md:p-9 bg-transparent border border-[#f0d5dd] rounded-2xl flex flex-col items-center text-center overflow-hidden"
-            >
-              <div className="text-[#d8617c] mb-6 sm:mb-8">
-                <Sparkles className="w-9 h-9 sm:w-10 sm:h-10" strokeWidth={1.2} />
-              </div>
-              <h3 className="text-lg sm:text-xl font-serif mb-3 sm:mb-4 text-[#2e1c22]">Skin Treatments</h3>
-              <p className="text-[#5c4a50] font-light text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 flex-grow">
-                Revive and renew your skin with advanced treatments like chemical peels, mesotherapy, microinfusions, and Dermapen.
-              </p>
-              <Link to="/contact" className="text-xs tracking-[0.2em] uppercase text-[#d8617c] hover:text-[#b8435f] transition-colors duration-300 flex items-center gap-2 font-semibold">
-                Discover <span>→</span>
-              </Link>
-            </motion.div>
-
-            {/* Body Treatments */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="w-[75vw] sm:w-[320px] md:w-auto flex-shrink-0 snap-start relative p-7 sm:p-8 md:p-9 bg-transparent border border-[#f0d5dd] rounded-2xl flex flex-col items-center text-center overflow-hidden"
-            >
-              <div className="text-[#d8617c] mb-6 sm:mb-8">
-                <Droplets className="w-9 h-9 sm:w-10 sm:h-10" strokeWidth={1.2} />
-              </div>
-              <h3 className="text-lg sm:text-xl font-serif mb-3 sm:mb-4 text-[#2e1c22]">Body Treatments</h3>
-              <p className="text-[#5c4a50] font-light text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 flex-grow">
-                Sculpt, tone, and restore with cutting-edge body treatments designed to boost results and total body wellness.
-              </p>
-              <Link to="/contact" className="text-xs tracking-[0.2em] uppercase text-[#d8617c] hover:text-[#b8435f] transition-colors duration-300 flex items-center gap-2 font-semibold">
-                Discover <span>→</span>
-              </Link>
-            </motion.div>
-
-            {/* Wellness & Health */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="w-[75vw] sm:w-[320px] md:w-auto flex-shrink-0 snap-start relative p-7 sm:p-8 md:p-9 bg-transparent border border-[#f0d5dd] rounded-2xl flex flex-col items-center text-center overflow-hidden"
-            >
-              <div className="text-[#d8617c] mb-6 sm:mb-8">
-                <Leaf className="w-9 h-9 sm:w-10 sm:h-10" strokeWidth={1.2} />
-              </div>
-              <h3 className="text-lg sm:text-xl font-serif mb-3 sm:mb-4 text-[#2e1c22]">Wellness & Health</h3>
-              <p className="text-[#5c4a50] font-light text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 flex-grow">
-                Feel energized and balanced from the inside out with therapies designed to boost hydration and support immunity.
-              </p>
-              <Link to="/contact" className="text-xs tracking-[0.2em] uppercase text-[#d8617c] hover:text-[#b8435f] transition-colors duration-300 flex items-center gap-2 font-semibold">
-                Discover <span>→</span>
-              </Link>
-            </motion.div>
-
+          <div
+            aria-label="Service categories"
+            className="hide-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-4 scroll-smooth sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0"
+            role="region"
+            tabIndex={0}
+          >
+            {SERVICE_CATEGORIES.map((category, idx) => {
+              const Icon = SERVICE_CATEGORY_ICONS[category.id];
+              return (
+                <motion.article
+                  key={category.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: idx * 0.06 }}
+                  className="w-[85vw] max-w-sm shrink-0 snap-start rounded-2xl border border-[#f0d5dd] bg-[#faf6f7] p-5 sm:p-7 flex flex-col"
+                >
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className="w-10 h-10 rounded-xl bg-[#fceef2] border border-[#f0d5dd] flex items-center justify-center text-[#d8617c] shrink-0">
+                      <Icon className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    <h3 className="text-lg font-serif text-[#2e1c22]">{category.name}</h3>
+                  </div>
+                  <ul className="mb-6 flex flex-wrap gap-2">
+                    {category.services.map((service) => (
+                      <li
+                        key={service}
+                        className="rounded-lg border border-[#f0d5dd] bg-white px-3 py-2 text-xs leading-snug text-[#5c4a50]"
+                      >
+                        {service}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={`/services/${category.id}`}
+                    className="mt-auto inline-flex items-center gap-2 text-xs tracking-[0.16em] uppercase text-[#d8617c] hover:text-[#b8435f] transition-colors font-semibold"
+                  >
+                    Look into this service <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </motion.article>
+              );
+            })}
           </div>
-
-          {/* Swipe Indicator for Mobile */}
-          <div className="flex md:hidden items-center justify-center gap-2 mt-2 text-[#d8617c] text-[11px] uppercase tracking-widest font-semibold">
-            <span>Swipe to explore more</span>
-            <span className="animate-pulse">→</span>
+          <div className="mt-4 flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#856b73]">
+            <span>Swipe left to see more</span>
+            <ChevronRight className="h-4 w-4 animate-pulse text-[#d8617c]" aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -823,7 +784,7 @@ export default function Home() {
                 {/* Main Lifestyle Image */}
                 <div className="relative rounded-3xl overflow-hidden border border-[#f0d5dd] shadow-xl aspect-[4/5] bg-white">
                   <img
-                    src="../assets/image/semi_recep.jpeg"
+                    src={HOME_IMAGE_URLS.sanctuary}
                     alt="VL Medspa Sanctuary Lifestyle"
                     className="w-full h-full object-cover object-center"
                     loading="lazy"
@@ -840,7 +801,7 @@ export default function Home() {
                 {/* Decorative Offset Image Accent */}
                 <div className="hidden sm:block absolute -top-8 -right-8 w-36 h-36 rounded-2xl overflow-hidden border-2 border-[#d8617c]/40 shadow-xl z-20 bg-white">
                   <img
-                    src="../assets/image/vllogo-removebg-preview.png"
+                    src={HOME_IMAGE_URLS.logo}
                     alt="Clinical Skincare"
                     className="w-full h-full object-cover"
                     loading="lazy"

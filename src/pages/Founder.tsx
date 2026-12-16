@@ -13,7 +13,7 @@ import {
   MessageCircle,
   CheckCircle2,
   Gem,
-  Clock
+  MapPin
 } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -28,24 +28,18 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 const MILESTONES = [
   {
-    year: '2013',
-    title: 'The Inception in Abule-Egba',
-    description: 'Freda Francis established VL Medspa in the tranquil heart of Abule-Egba, Lagos, with a pioneering mission to bring international clinical aesthetic standards to Nigeria.'
+    year: '2021',
+    title: 'VL Medspa is founded',
+    description: 'VL Medspa opens its doors, beginning its journey in aesthetics and wellness.',
+    icon: Sparkles,
+    label: 'Where it began'
   },
   {
-    year: '2016',
-    title: 'Pioneering Non-Invasive Aesthetics',
-    description: 'Expanded treatment portfolios to introduce cutting-edge laser, radiofrequency, and skin-tightening technologies previously only accessible abroad.'
-  },
-  {
-    year: '2020',
-    title: 'Holistic Wellness Integration',
-    description: 'Evolved VL Medspa into a comprehensive aesthetics and wellness sanctuary, merging medical-grade skincare with stress-relief body therapies and detox rituals.'
-  },
-  {
-    year: 'Present',
-    title: 'West Africa’s Premier Aesthetic Destination',
-    description: 'Over 12 years of industry leadership, serving thousands of satisfied clients, international visitors, and setting the gold standard in bespoke skincare care.'
+    year: '2025',
+    title: 'A new location',
+    description: 'VL Medspa moves to a new location in Lagos, opening the next chapter for the spa and its community.',
+    icon: MapPin,
+    label: 'Our next chapter'
   }
 ];
 
@@ -146,7 +140,7 @@ export default function Founder() {
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#fceef2] border border-[#f0d5dd] w-fit">
               <Award className="w-3.5 h-3.5 text-[#d8617c]" />
               <span className="text-[11px] tracking-[0.25em] uppercase text-[#d8617c] font-semibold">
-                A Decade of Aesthetic Excellence
+                A Vision for Modern Wellness
               </span>
             </div>
 
@@ -155,11 +149,11 @@ export default function Founder() {
             </h2>
 
             <p className="text-[#5c4a50] font-light leading-relaxed text-sm md:text-base">
-              With a distinct vision to redefine luxury aesthetics in West Africa, <strong className="text-[#2e1c22] font-semibold">Lindiwe Sogolo</strong> founded VL Medspa in 2016. Recognizing the growing demand for safe, clinically certified, and non-surgical aesthetic enhancements, she established a premier sanctuary in Abule-Egba, Lagos that bridges the gap between medical precision and spa indulgence.
+              With a distinct vision to redefine luxury aesthetics in West Africa, <strong className="text-[#2e1c22] font-semibold">Lindiwe Sogolo</strong> founded VL Medspa in 2021. In 2025, the spa moved to a new location in Lagos, continuing its focus on safe, non-surgical aesthetic care and wellness.
             </p>
 
             <p className="text-[#5c4a50] font-light leading-relaxed text-sm md:text-base">
-              Under her visionary leadership, VL MedSpa has grown from a boutique skincare practice into an award-winning clinic celebrated across Nigeria and the diaspora. Lindiwe’s relentless commitment to innovation has brought global dermatological breakthroughs, world-class aesthetic devices, and prestigious skincare partnerships directly to Lagos.
+              Under her leadership, VL MedSpa has grown from a boutique skincare practice into a clinic serving clients in Lagos and beyond. Her commitment to innovation brings modern aesthetic treatments and wellness services together in a welcoming setting.
             </p>
 
             <p className="text-[#5c4a50] font-light leading-relaxed text-sm md:text-base">
@@ -289,12 +283,16 @@ export default function Founder() {
               Evolution & Milestones
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-[#2e1c22] font-normal">
-              Building West Africa's Beauty Benchmark
+              Our Story, Still Unfolding
             </h2>
+            <p className="text-sm text-[#5c4a50] font-light leading-relaxed">
+              From our founding in 2021 to moving to a new location in 2025, each milestone marks a new chapter for VL Medspa.
+            </p>
             <div className="w-12 h-0.5 bg-[#d8617c]/40 mx-auto mt-4"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <div className="hidden md:block absolute top-4 left-1/4 right-1/4 h-px bg-[#f0d5dd]" />
             {MILESTONES.map((item, idx) => (
               <motion.div
                 key={idx}
@@ -302,22 +300,26 @@ export default function Founder() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="relative p-6 sm:p-8 rounded-2xl bg-white border border-[#f0d5dd] shadow-sm flex flex-col justify-between group hover:border-[#d8617c]/50 transition-colors"
+                className="relative pt-10"
               >
-                <div>
-                  <span className="text-2xl sm:text-3xl font-serif font-bold text-[#d8617c] block mb-3">
-                    {item.year}
-                  </span>
-                  <h4 className="text-base font-serif text-[#2e1c22] font-semibold mb-2">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs text-[#5c4a50] font-light leading-relaxed">
-                    {item.description}
-                  </p>
+                <div className="absolute top-0 left-6 md:left-1/2 md:-translate-x-1/2 z-10 w-8 h-8 rounded-full bg-[#d8617c] text-white flex items-center justify-center ring-4 ring-[#faf6f7]">
+                  <item.icon className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <div className="pt-6 border-t border-[#f0d5dd] mt-6 flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#d8617c] font-semibold">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>Milestone Achieved</span>
+                <div className="h-full p-6 sm:p-8 rounded-2xl bg-white border border-[#f0d5dd] shadow-sm flex flex-col justify-between group hover:border-[#d8617c]/50 transition-colors">
+                  <div>
+                    <span className="text-3xl sm:text-4xl font-serif font-medium text-[#d8617c] block mb-3">
+                      {item.year}
+                    </span>
+                    <h3 className="text-lg sm:text-xl font-serif text-[#2e1c22] font-semibold mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#5c4a50] font-light leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                  <div className="pt-5 border-t border-[#f0d5dd] mt-6 text-[11px] uppercase tracking-[0.18em] text-[#d8617c] font-semibold">
+                    {item.label}
+                  </div>
                 </div>
               </motion.div>
             ))}
