@@ -54,7 +54,7 @@ const IMAGE_URLS = {
   fatFreezer: new URL('../../assets/image/fat-freezer.jpeg', import.meta.url).href,
   bodyFreezer: new URL('../../assets/image/belly_freezer.jpeg', import.meta.url).href,
   bodyReducer: new URL('../../assets/image/belly_reducer.jpeg', import.meta.url).href,
-  bodyInjectable: new URL('../../assets/image/belly_injectable.jpeg', import.meta.url).href,
+  bodyInjectable: new URL('../../assets/image/optimized/belly_injectable.jpeg', import.meta.url).href,
   bodyMassage: new URL('../../assets/image/body_massage.jpeg', import.meta.url).href,
   bodyMassage1: new URL('../../assets/image/body_massage1.jpeg', import.meta.url).href,
   bodyMassage2: new URL('../../assets/image/body_massage2.jpeg', import.meta.url).href,
@@ -72,6 +72,8 @@ const IMAGE_URLS = {
   clinicInterior: new URL('../../assets/image/spa_design.jpeg', import.meta.url).href,
   clinicSign: new URL('../../assets/image/front-banner.jpeg', import.meta.url).href,
   homeSanctuary: new URL('../../assets/image/semi_recep.jpeg', import.meta.url).href,
+  homeHero: new URL('../../assets/image/optimized/recep.jpg', import.meta.url).href,
+  homeHeroMobile: new URL('../../assets/image/optimized/recep-mobile.jpg', import.meta.url).href,
   logo: new URL('../../assets/image/vllogo-removebg-preview.png', import.meta.url).href,
 };
 
@@ -291,7 +293,8 @@ export function getServiceCategoryDetails(id: string): ServiceCategoryDetail | u
 }
 
 export const HOME_IMAGE_URLS = {
-  hero: IMAGE_URLS.reception,
+  hero: IMAGE_URLS.homeHero,
+  heroMobile: IMAGE_URLS.homeHeroMobile,
   sanctuary: IMAGE_URLS.homeSanctuary,
   logo: IMAGE_URLS.logo,
 };

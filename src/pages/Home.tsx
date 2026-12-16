@@ -195,8 +195,13 @@ export default function Home() {
       <section className="relative min-h-[72svh] md:min-h-[85vh] lg:min-h-[90vh] flex items-center justify-center md:justify-end px-4 sm:px-8 lg:px-12 py-28 sm:py-32 md:py-0">
         <div className="absolute inset-0 z-0">
           <img 
-            src="../assets/image/recep.jpg"
+            src={HOME_IMAGE_URLS.hero}
+            srcSet={`${HOME_IMAGE_URLS.heroMobile} 960w, ${HOME_IMAGE_URLS.hero} 1920w`}
+            sizes="100vw"
             alt="VL Medspa reception and client lounge"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/20 md:bg-gradient-to-l md:from-black/70 md:via-black/25 md:to-black/10"></div>
@@ -665,6 +670,8 @@ export default function Home() {
                   <img
                     src={currentTestimonial.avatar}
                     alt={currentTestimonial.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover rounded-full"
                   />
                 </div>
